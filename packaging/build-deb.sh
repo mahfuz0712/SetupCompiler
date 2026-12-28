@@ -31,7 +31,7 @@ Version: $VER
 Section: utils
 Priority: optional
 Architecture: all
-Depends: python3 (>= 3.11), python3-pyqt5, python3-pycryptodome, pkexec | policykit-1, shared-mime-info, desktop-file-utils
+Depends: python3 (>= 3.11), python3-pyqt5, python3-pycryptodome | python3-pycryptodomex, pkexec | policykit-1, shared-mime-info, desktop-file-utils
 Maintainer: Mohammad Mahfuz Rahman <noreply@users.noreply.github.com>
 Homepage: https://github.com/mahfuz0712/SetupCompiler
 Description: MMR setup compiler and installer

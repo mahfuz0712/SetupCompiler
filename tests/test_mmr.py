@@ -12,9 +12,9 @@ from mmr import mmrlib  # noqa: E402
 from mmr.mmrlib import Meta, MmrError, Package  # noqa: E402
 
 try:
-    import Crypto  # noqa: F401
+    mmrlib._aes()
     HAVE_CRYPTO = True
-except ImportError:
+except MmrError:
     HAVE_CRYPTO = False
 
 
@@ -143,8 +143,7 @@ class Crypto_(Base):
         self.assertEqual(Package(out, "pw").meta.name, "Demo App")
 
     def test_legacy_v1_package_still_installs(self):
-        from Crypto.Cipher import AES
-        from Crypto.Protocol.KDF import PBKDF2
+        AES, PBKDF2 = mmrlib._aes()
         zp = self.t / "v1.zip"
         with zipfile.ZipFile(zp, "w") as z:
             z.writestr("metadata.json", json.dumps({"app_name": "Old", "version": "1", "default_path": ""}))

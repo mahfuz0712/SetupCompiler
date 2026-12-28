@@ -96,12 +96,13 @@ class Meta:
 
 # ----------------------------------------------------------------------------- crypto (lazy import: only needed for password packages / v1)
 def _aes():
-    try:
-        from Crypto.Cipher import AES
-        from Crypto.Protocol.KDF import PBKDF2
-        return AES, PBKDF2
-    except ImportError as e:  # pragma: no cover
-        raise MmrError("python3-pycryptodome is needed for encrypted packages.") from e
+    for mod in ("Crypto", "Cryptodome"):          # Debian ships pycryptodome under either name
+        try:
+            m = __import__(mod + ".Cipher", fromlist=["AES"]), __import__(mod + ".Protocol.KDF", fromlist=["PBKDF2"])
+            return m[0].AES, m[1].PBKDF2
+        except ImportError:
+            continue
+    raise MmrError("python3-pycryptodome (or python3-pycryptodomex) is needed for encrypted packages.")
 
 
 def _encrypt(data: bytes, password: str) -> bytes:

@@ -1,17 +1,13 @@
 [project]
 name = "setupcompiler"
-version = "0.1.0"
-description = "Add your description here"
+version = "1.0.0"
+description = "Pack apps into verified .mmr installers and install them with a Windows-style wizard or the mmr command"
 readme = "README.md"
-requires-python = ">=3.14"
-dependencies = [
-    "crypto>=1.4.1",
-    "pycryptodome>=3.23.0",
-    "pyinstaller>=6.20.0",
-    "pyqt5>=5.15.11",
-    "taskipy>=1.14.1",
-]
+requires-python = ">=3.11"
+dependencies = ["pycryptodome>=3.20", "pyqt5>=5.15"]
 
-[tool.taskipy.tasks]
-build-compiler = "uv run pyinstaller src/setupCompiler.py --onefile --icon src/assets/compiler.png --noconsole --hidden-import=Crypto"
-build-installer = "uv run pyinstaller src/setupInstaller.py --onefile --icon src/assets/compiler.png --noconsole --hidden-import=Crypto"
+[project.optional-dependencies]
+build = ["pyinstaller>=6.0"]
+
+[project.scripts]
+mmr = "mmr.cli:main"

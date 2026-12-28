@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=MMR Setup
+Comment=Install and remove .mmr apps
+Exec=mmr gui %f
+Icon=system-software-install
+Terminal=false
+Categories=System;Settings;PackageManager;
+MimeType=application/x-mmr-package;

@@ -12,9 +12,11 @@ jobs:
       - name: Dependencies
         run: |
           apt-get update
-          apt-get install -y --no-install-recommends git ca-certificates python3 python3-pyqt5 python3-pycryptodome python3-pycryptodomex dpkg-dev \
+          apt-get install -y --no-install-recommends git ca-certificates python3 python3-pyqt5 python3-pycryptodome dpkg-dev \
             shared-mime-info desktop-file-utils libgl1 libegl1 libxkbcommon0 fontconfig
       - uses: actions/checkout@v4
+      - name: Which module name does Debian's pycryptodome use?
+        run: dpkg -L python3-pycryptodome | grep -E 'dist-packages/(Crypto|Cryptodome)/__init__' | head -3
       - name: Unit, CLI and GUI tests (offscreen Qt)
         run: |
           PYTHONPATH=src python3 -m unittest discover -s tests -v

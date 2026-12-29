@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=MMR Setup Compiler
+Comment=Pack an app folder into an .mmr installer
+Exec=mmr-compiler
+Icon=package-x-generic
+Terminal=false
+Categories=Development;Utility;

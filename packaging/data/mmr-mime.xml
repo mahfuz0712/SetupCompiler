@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
+  <mime-type type="application/x-mmr-package">
+    <comment>MMR setup package</comment>
+    <glob pattern="*.mmr"/>
+    <icon name="package-x-generic"/>
+  </mime-type>
+  <mime-type type="application/x-mmr-project">
+    <comment>MMR Setup Compiler project</comment>
+    <glob pattern="*.mrsc"/>
+  </mime-type>
+</mime-info>

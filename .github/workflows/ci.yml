@@ -1,0 +1,42 @@
+name: CI
+on:
+  push:
+    branches: [main, "feature/**"]
+  pull_request:
+  workflow_dispatch:
+jobs:
+  test-and-package:
+    runs-on: ubuntu-latest
+    container: debian:trixie
+    steps:
+      - name: Dependencies
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends git ca-certificates python3 python3-pyqt5 python3-pycryptodome dpkg-dev \
+            shared-mime-info desktop-file-utils libgl1 libegl1 libxkbcommon0 fontconfig
+      - uses: actions/checkout@v4
+      - name: Which module name does Debian's pycryptodome use?
+        run: dpkg -L python3-pycryptodome | grep -E 'dist-packages/(Crypto|Cryptodome)/__init__' | head -3
+      - name: Unit, CLI and GUI tests (offscreen Qt)
+        run: |
+          PYTHONPATH=src python3 -m unittest discover -s tests -v
+      - name: Build .deb
+        run: packaging/build-deb.sh dist
+      - name: Install the .deb and run it for real
+        run: |
+          apt-get install -y ./dist/setupcompiler_*_all.deb
+          mmr --version
+          mkdir -p /tmp/demo/bin && printf '#!/bin/sh\necho demo-ok\n' > /tmp/demo/bin/demo && chmod +x /tmp/demo/bin/demo
+          printf '{"name":"Demo","version":"1","exec":"bin/demo","root":"/tmp/demo","files":["/tmp/demo/bin/demo"]}' > /tmp/demo.mrsc
+          mmr pack /tmp/demo.mrsc -o /tmp/demo.mmr
+          mmr install /tmp/demo.mmr --system
+          demo
+          mmr list
+          test -f /usr/share/applications/mmr-demo.desktop
+          desktop-file-validate /usr/share/applications/mmr-demo.desktop /usr/share/applications/mmr-setup.desktop /usr/share/applications/mmr-compiler.desktop
+          mmr remove demo --system
+          ! test -e /opt/demo
+          QT_QPA_PLATFORM=offscreen timeout 6 mmr gui /tmp/demo.mmr || test $? -eq 124
+          update-mime-database /usr/share/mime && xdg-mime query filetype /tmp/demo.mmr 2>/dev/null || true
+      - uses: actions/upload-artifact@v4
+        with: { name: setupcompiler-deb, path: dist/*.deb, if-no-files-found: error }
